@@ -958,7 +958,7 @@ header .switch {
   color: var(--muted);
   padding: 5px 1px;
 }
-#compose [data-do="model"] {
+#compose [data-do="official"] {
   flex-direction: row-reverse;
   flex-shrink: 1;
   gap: 3px;
@@ -1169,7 +1169,7 @@ header .switch {
 .cx[data-mode="split"] #compose .row {
   flex-wrap: wrap;
 }
-.cx[data-mode="split"] #compose [data-do="model"] {
+.cx[data-mode="split"] #compose [data-do="official"] {
   max-width: 110px;
 }
 .ag header {
@@ -1429,7 +1429,7 @@ header .switch {
   #compose .row {
     flex-wrap: wrap;
   }
-  .cx #compose [data-do="model"] {
+  .cx #compose [data-do="official"] {
     max-width: 106px;
   }
   .cx .fresh #suggestions {
@@ -1507,7 +1507,7 @@ header .switch {
 .ag .agenthead strong {
   font-weight: 400;
 }
-.cx #compose .row button[data-do="model"] {
+.cx #compose .row button[data-do="official"] {
   padding-left: 0;
 }
 .cx .fresh .welcome button {
@@ -1551,7 +1551,65 @@ header .switch {
   .ag #compose > .row {
     gap: 1px;
   }
-  .ag #compose [data-do="model"] {
+  .ag #compose [data-do="official"] {
     max-width: 115px;
   }
+}
+
+.job {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.job button[data-do="handoff"],
+#compose .row button[data-do="official"] {
+  color: var(--accent);
+  background: var(--tint);
+  flex-direction: row;
+  max-width: none;
+  flex-shrink: 0;
+}
+.handoff {
+  padding: 8px 0;
+}
+.handoff textarea {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  resize: vertical;
+  margin: 9px 0;
+  max-height: 25vh;
+}
+.handoff p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 8px 0 14px;
+}
+.transfer {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.transfer button,
+dialog button[data-do="official"] {
+  background: var(--tint);
+  color: var(--accent);
+  padding: 8px 14px;
+}
+#compose > .row {
+  flex-wrap: wrap;
+}
+
+#privacy {
+  justify-content: space-between;
+  gap: 0;
+}
+#privacy button {
+  padding-inline: 3px;
+  font-size: 11px;
+  min-width: 0;
+}
+#privacy button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

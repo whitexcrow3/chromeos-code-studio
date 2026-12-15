@@ -1,0 +1,1 @@
+import"./part-4TS7E5U3.js";var e={type:"sync",importFFI:()=>import("./part-6CL6TE2K.js").then(t=>t.QuickJSFFI),importModuleLoader:()=>import("./part-YHLQE4SN.js").then(t=>t.default)},r=e;export{r as default};
