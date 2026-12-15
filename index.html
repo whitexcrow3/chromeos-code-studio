@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:,"><title>ChromeOS 编程工作区</title>
+    <link rel="stylesheet" href="./home.css" />
+    <script src="./start.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <svg
+          aria-hidden="true"
+          width="23"
+          height="23"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        >
+          <rect x="2" y="3" width="20" height="18" rx="4" />
+          <path d="m6 8 4 4-4 4m6 0h6" /></svg
+        >ChromeOS Studio
+      </div>
+      <button id="lang">English</button>
+    </header>
+    <main>
+      <div class="meta">
+        <i></i
+        ><span data-en="On this Chromebook">在这台 Chromebook 上运行</span>
+      </div>
+      <h1 data-en="Open a local workspace">打开本地工作区</h1>
+      <p
+        data-en="Edit files, run code and review changes here. No second computer or model key required."
+      >
+        在本机编辑文件、运行代码和审查修改。无需另一台电脑，也无需模型密钥。
+      </p>
+      <div class="grid">
+        <section>
+          <img src="./codex/launcher-192.png" alt="" width="60" height="60" />
+          <h2>Codex</h2>
+          <p data-en="Organize tasks, review diffs and run tests.">
+            管理编程任务，逐项审查代码差异并运行测试。
+          </p>
+          <a class="launch" href="./codex/#local" data-en="Open local Codex"
+            >打开本地 Codex</a
+          >
+          <a
+            class="login"
+            href="https://chatgpt.com/auth/login?next=%2Fcodex%2Fcloud"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-en="Sign in to ChatGPT ↗"
+            >登录 ChatGPT ↗</a
+          >
+        </section>
+        <section>
+          <img
+            src="./antigravity/launcher-192.png"
+            alt=""
+            width="60"
+            height="60"
+          />
+          <h2>Antigravity</h2>
+          <p data-en="Use the file tree, multi-tab editor and local terminal.">
+            打开文件树、多标签编辑器和本机终端。
+          </p>
+          <a
+            class="launch"
+            href="./antigravity/#local"
+            data-en="Open local Antigravity"
+            >打开本地 Antigravity</a
+          >
+          <a
+            class="login"
+            href="https://gemini.google.com/app"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-en="Google sign-in · Gemini ↗"
+            >Google 账号登录 · Gemini ↗</a
+          >
+        </section>
+      </div>
+      <div id="status" role="status"></div>
+      <div class="guide">
+        <strong data-en="Using your account">使用账号</strong>
+        <p
+          data-en="Sign in on the official site in a separate window. Copy your task there, then import the answer for local review. Gemini offers Google chat without pairing a remote agent."
+        >
+          登录和 AI
+          对话在独立官网窗口完成。复制任务到官网，带回回复后在本机审查。Google
+          账号入口使用 Gemini 对话，无需配对远程 Agent。
+        </p>
+        <a
+          href="https://antigravity.google.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-en="Antigravity official cloud services ↗"
+          >Antigravity 官方云端服务 ↗</a
+        >
+      </div>
+      <footer>
+        <span data-en="Independent clients · v1.3.0"
+          >非官方独立客户端 · v1.3.0</span
+        ><span data-en="To install, open a workspace and choose Install."
+          >打开工作区后点「安装」可固定到应用栏</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
