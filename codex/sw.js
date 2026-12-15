@@ -1,7 +1,20 @@
-const KEY = "codex-4c9c81de50aefd",
-  ASSETS = ["128.png","16.png","192.png","32.png","48.png","512.png","NOTICE.txt","app.js","emscripten-module.wasm","index.html","manifest.webmanifest","micropython.mjs","micropython.wasm","part-4KSZ4WGF.js","part-5BS6JBIY.js","part-5NQU27DO.js","part-63XGEEFH.js","part-6KICZXHN.js","part-7YJW43RQ.js","part-APBRGFAW.js","part-BAD3GSII.js","part-CCUDTKCU.js","part-CMCZJ6NV.js","part-CVKWYF5N.js","part-D4ZB2CM5.js","part-DU7AT47O.js","part-F3QVE73L.js","part-G7CKHDVL.js","part-GD7HXXO3.js","part-I3NDGYCK.js","part-IPPMYXDQ.js","part-JGLBHERQ.js","part-JHB3MWMH.js","part-KMLTYGYV.js","part-KWL6LRSZ.js","part-LXNLBKAW.js","part-MO7UOTGQ.js","part-MV2OPXLD.js","part-N6CSBKRR.js","part-NX7ZVRJP.js","part-O2ZJSAUX.js","part-RF2CFGMS.js","part-SOODETRH.js","part-W7EXN7YT.js","part-WUGAL5ZF.js","part-X2IEPP44.js","part-YLDWE4KB.js","part-ZI2WXRON.js","runner.js","sql-wasm.wasm","style.css"];
+const KEY = "codex-bd35ed5beea99c",
+  ASSETS = ["128.png","16.png","32.png","48.png","NOTICE.txt","app.js","emscripten-module.wasm","index.html","launcher-192.png","launcher-512.png","manifest.webmanifest","micropython.mjs","micropython.wasm","part-2V2COQNQ.js","part-3VLKFEG2.js","part-4KSZ4WGF.js","part-5NQU27DO.js","part-63XGEEFH.js","part-APBRGFAW.js","part-BAD3GSII.js","part-CMCZJ6NV.js","part-D4ZB2CM5.js","part-DOVDP3LM.js","part-F3QVE73L.js","part-FXQL5GRI.js","part-G3NV4XHV.js","part-I3NDGYCK.js","part-IFASAO6R.js","part-IPPMYXDQ.js","part-JHB3MWMH.js","part-KMLTYGYV.js","part-KOMISGDZ.js","part-LE63NZCY.js","part-LXNLBKAW.js","part-LZII5AWZ.js","part-MO7UOTGQ.js","part-N6CSBKRR.js","part-NX7ZVRJP.js","part-O2ZJSAUX.js","part-OO4OYIR3.js","part-QZIO2IPA.js","part-RCQNKZR5.js","part-RF2CFGMS.js","part-SOODETRH.js","part-TJXIBE2J.js","part-U2ZHISZ7.js","part-VXUMRVDI.js","part-WUGAL5ZF.js","part-X2IEPP44.js","part-XJ2GECUG.js","part-YLDWE4KB.js","runner.js","sql-wasm.wasm","style.css"];
 self.addEventListener("install", (e) =>
-  e.waitUntil(caches.open(KEY).then((c) => c.addAll(ASSETS))),
+  e.waitUntil(
+    caches
+      .open(KEY)
+      .then((c) =>
+        c.addAll(
+          ASSETS.map(
+            (path) =>
+              new Request(new URL(path, self.registration.scope), {
+                cache: "reload",
+              }),
+          ),
+        ),
+      ),
+  ),
 );
 self.addEventListener("activate", (e) =>
   e.waitUntil(

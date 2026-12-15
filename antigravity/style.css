@@ -816,3 +816,742 @@ h2 {
   max-width: 245px;
   justify-content: flex-start;
 }
+
+body.cx {
+  --panel: #f9f9f9;
+  --hover: #eeeeee;
+  --line: #e7e7e7;
+  --ink: #1a1a1a;
+  --muted: #707070;
+  --accent: #161616;
+  --tint: #eaeaea;
+  --nav: 246px;
+}
+body.ag {
+  --panel: #f8f8f8;
+  --hover: #eaeaea;
+  --line: #e3e3e3;
+  --ink: #242424;
+  --muted: #666;
+  --accent: #1467b8;
+  --nav: 202px;
+}
+body.dark {
+  --panel: #181818;
+  --bg: #202020;
+  --hover: #2c2c2c;
+  --line: #323232;
+  --ink: #e1e1e1;
+  --muted: #ababab;
+  --tint: #353535;
+  --accent: #f1f1f1;
+  --on: #141414;
+}
+body.ag.dark {
+  --tint: #253548;
+  --accent: #84baff;
+  --bg: #1f1f1f;
+}
+aside {
+  position: relative;
+  flex-basis: min(var(--nav), 32vw);
+}
+.grip {
+  position: absolute;
+  inset: 0 -3px 0 auto;
+  width: 6px;
+  z-index: 4;
+  cursor: col-resize;
+  touch-action: none;
+}
+.grip:hover,
+.grip:active {
+  background: #509cee88;
+}
+#agentGrip {
+  left: -3px;
+  right: auto;
+  display: none;
+}
+[data-mode="split"] #agentGrip {
+  display: block;
+}
+[data-mode="split"] #agent {
+  flex-basis: min(var(--agent-width, clamp(310px, 28vw, 500px)), 46vw);
+}
+header.row {
+  gap: 3px;
+  padding: 0 10px;
+  flex: none;
+}
+header button {
+  padding: 6px;
+}
+header .badge {
+  display: inline-block;
+  flex: none;
+  margin: 0 5px;
+  font-size: 10px;
+  border: none;
+}
+button:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+header .switch {
+  background: transparent;
+}
+.switch button {
+  padding: 5px 9px;
+}
+.switch button.sel {
+  box-shadow: none;
+  background: var(--hover);
+}
+.project {
+  padding: 6px 10px 6px 16px;
+  gap: 3px;
+}
+.project select {
+  background: none;
+  border: none;
+  height: 30px;
+  padding: 3px 2px;
+  font-weight: 500;
+}
+.project button {
+  padding: 5px;
+}
+#agent .agenthead {
+  height: 40px;
+  font-size: 13px;
+  padding: 0 12px;
+  gap: 1px;
+  flex: none;
+}
+.agenthead button {
+  padding: 5px;
+}
+#threadTitle {
+  font-weight: 500;
+}
+#compose {
+  position: relative;
+  box-shadow:
+    0 1px 6px #0000000d,
+    0 0 0 1px #00000005;
+  padding: 10px;
+  border-radius: 19px;
+}
+#compose textarea {
+  display: block;
+  padding: 6px 6px 12px;
+  min-height: 54px;
+  line-height: 1.45;
+}
+#compose .row button:not([data-do="send"]) {
+  padding: 6px;
+}
+#compose select {
+  background: none;
+  flex-shrink: 0;
+  color: var(--muted);
+  padding: 5px 1px;
+}
+#compose [data-do="model"] {
+  flex-direction: row-reverse;
+  flex-shrink: 1;
+  gap: 3px;
+  color: var(--muted);
+}
+#compose [data-do="send"] {
+  padding: 7px;
+}
+#privacy {
+  height: 39px;
+  padding: 0 6px;
+  flex: none;
+}
+#feed {
+  min-height: 0;
+}
+.welcome {
+  min-height: 0;
+}
+#suggestions {
+  display: none;
+}
+#hints {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  max-height: min(230px, 35vh);
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 4px;
+  box-shadow: 0 7px 20px #0001;
+  z-index: 4;
+}
+#hints button {
+  width: 100%;
+  justify-content: flex-start;
+}
+#picklist {
+  max-height: 48vh;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+#picklist button {
+  height: 35px;
+}
+#picklist small {
+  flex: none;
+}
+.msg.assistant div {
+  font-family: inherit;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.msg code {
+  background: var(--hover);
+  border-radius: 4px;
+  padding: 2px 4px;
+  font: 12px monospace;
+}
+.msg .snippet,
+.msg .item {
+  margin: 9px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.msg .snippet .row {
+  padding: 1px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.msg .snippet pre {
+  padding: 10px 14px;
+  background: var(--bg);
+  margin: 0;
+}
+.msg .item {
+  display: flex;
+  text-align: left;
+  justify-content: flex-start;
+  width: min(405px, 100%);
+  padding: 12px;
+}
+.msg .item:hover {
+  border-color: var(--muted);
+}
+.cx header {
+  background: linear-gradient(
+    to right,
+    var(--panel) var(--nav),
+    var(--bg) var(--nav)
+  );
+  border: 0;
+  height: 46px;
+}
+.cx.collapsed header {
+  background: var(--bg);
+}
+.cx header img {
+  width: 31px;
+}
+.cx .primarynav {
+  padding: 7px 10px 14px;
+}
+.cx .primarynav button {
+  height: 34px;
+  gap: 11px;
+}
+.cx aside {
+  border: 0;
+}
+.cx .projectlabel {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 18px 0;
+}
+.cx nav {
+  margin: 0 10px 4px;
+  padding: 3px 0;
+  border: 0;
+}
+.cx nav button {
+  padding: 6px;
+}
+.cx .agenthead {
+  background: none;
+  border: none;
+}
+.cx[data-mode="chat"] .agenthead {
+  padding: 0 20px;
+}
+.cx[data-mode="chat"] .fresh .agenthead {
+  color: var(--muted);
+}
+.cx[data-mode="chat"] .fresh #feed {
+  flex: 1 1 0;
+  display: flex;
+  align-items: end;
+}
+.cx[data-mode="chat"] .fresh .welcome {
+  justify-content: flex-end;
+  padding: 0 0 20px;
+  min-height: 0;
+}
+.cx .welcome h1 {
+  font-size: clamp(23px, 2.1vw, 31px);
+  font-weight: 520;
+  margin: 0 0 13px;
+  letter-spacing: -0.45px;
+}
+.cx .welcome button {
+  background: var(--panel);
+  padding: 6px 12px;
+  border-radius: 24px;
+  max-width: 80%;
+  overflow: hidden;
+}
+.cx .welcome button:hover {
+  background: var(--hover);
+}
+.cx[data-mode="chat"] #agent.fresh::after {
+  content: "";
+  flex: 1 1 0;
+}
+.cx[data-mode="chat"] .fresh #suggestions {
+  display: flex;
+  gap: 12px;
+  margin: 14px 5px;
+}
+.cx[data-mode="chat"] .fresh #suggestions button {
+  color: var(--muted);
+  padding: 6px 11px;
+  gap: 6px;
+  border: none;
+}
+.cx[data-mode="chat"] .fresh #suggestions svg {
+  color: var(--muted);
+}
+.cx #compose,
+.cx #privacy,
+.cx .messages {
+  max-width: 724px;
+}
+.cx #compose {
+  border-color: var(--line);
+  padding: 10px 12px;
+}
+.cx #compose:focus-within {
+  border-color: var(--muted);
+}
+.cx #compose .row > svg {
+  color: #c68139;
+  margin-left: 3px;
+}
+.cx[data-mode="chat"] footer {
+  background: var(--bg);
+  border: none;
+}
+.cx[data-mode="chat"] footer #line,
+.cx[data-mode="chat"] footer #syntax,
+.cx[data-mode="chat"] footer #line + span {
+  display: none;
+}
+.cx[data-mode="split"] #compose .row {
+  flex-wrap: wrap;
+}
+.cx[data-mode="split"] #compose [data-do="model"] {
+  max-width: 110px;
+}
+.ag header {
+  height: 37px;
+  gap: 1px;
+}
+.ag header img {
+  width: 21px;
+  margin-right: 6px;
+}
+.ag header strong {
+  display: none;
+}
+.ag .menus {
+  gap: 1px;
+}
+.ag header button,
+.ag .switch button {
+  font-size: 12px;
+  padding: 5px 7px;
+  border-radius: 4px;
+}
+.ag header .quick {
+  color: var(--muted);
+  min-width: 0;
+  max-width: 24vw;
+  flex-shrink: 1;
+}
+.ag nav {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0;
+  width: 46px;
+  flex: none;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+.ag nav button {
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  width: 100%;
+  height: 44px;
+  color: var(--muted);
+}
+.ag nav button.sel {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: none;
+}
+.ag nav button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.ag nav svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.45;
+}
+.ag #side {
+  padding: 0 3px 4px;
+  gap: 0;
+}
+.ag #side .title {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+.ag .project {
+  border-bottom: 1px solid var(--line);
+  padding: 3px 8px;
+}
+.ag .project select {
+  font-size: 12px;
+}
+.ag .foot {
+  padding: 4px;
+}
+.ag #tree button {
+  border-radius: 0;
+}
+.ag #tree button[title$=".js"] svg {
+  color: #d7bf41;
+}
+.ag #tree button[title$=".css"] svg {
+  color: #63abed;
+}
+.ag #tabs {
+  min-height: 35px;
+}
+.ag #tabs > div {
+  padding: 0;
+  border-top-width: 1px;
+}
+.ag #tabs div.sel {
+  border-top-color: #3498ef;
+}
+.ag .tools {
+  height: 30px;
+  flex: none;
+}
+.ag .tools button {
+  padding: 3px 6px;
+}
+.ag #path {
+  font-size: 12px;
+}
+.ag #editor .cm-content {
+  padding-top: 5px;
+}
+.ag #editor .cm-scroller {
+  line-height: 1.55;
+}
+.ag #editor .cm-gutters {
+  background: var(--bg);
+  border: none;
+}
+.ag #editor .cm-activeLine,
+.ag #editor .cm-activeLineGutter {
+  background: #8a919315;
+}
+.ag [data-mode="split"] #agent {
+  background: var(--panel);
+}
+.ag .agenthead {
+  height: 36px;
+}
+.ag .welcome {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 9px;
+}
+.ag [data-mode="split"] .welcome img,
+.ag .welcome img {
+  width: 60px;
+}
+.ag .welcome h1 {
+  font-size: 21px;
+  font-weight: 400;
+  margin: 8px;
+}
+.ag #compose,
+.ag #privacy,
+.ag .messages {
+  width: calc(100% - 24px);
+}
+.ag #compose {
+  border-radius: 14px;
+  padding: 6px;
+  background: var(--bg);
+  box-shadow: none;
+}
+.ag #compose .workspacebar {
+  margin: -6px -6px 4px;
+  padding: 0 6px;
+  color: var(--muted);
+  border-radius: 13px 13px 0 0;
+  background: var(--hover);
+}
+.ag #compose .workspacebar button {
+  max-width: 65%;
+  gap: 4px;
+}
+.ag #compose textarea {
+  font-size: 13px;
+}
+.ag #compose [data-do="send"] {
+  background: var(--hover);
+  color: var(--ink);
+}
+.ag #compose:focus-within [data-do="send"] {
+  background: var(--accent);
+  color: var(--on);
+}
+.ag #compose .row {
+  font-size: 11px;
+}
+.ag #compose .row svg {
+  width: 14px;
+  height: 14px;
+}
+.ag footer {
+  height: 23px;
+}
+.ag footer #status {
+  color: var(--ink);
+}
+.ag .cards button {
+  background: var(--panel);
+  border-radius: 8px;
+}
+.ag .cards button.sel {
+  border-color: var(--accent);
+}
+.ag[data-mode="chat"] #body {
+  background: var(--panel);
+}
+.ag[data-mode="chat"] #agent {
+  background: var(--bg);
+  border-radius: 14px;
+  margin: 4px 8px 5px 0;
+}
+.ag[data-mode="chat"] .agenthead {
+  background: transparent;
+  border: none;
+}
+@media (max-width: 1050px) {
+  .ag .menus {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  aside {
+    position: fixed;
+    top: 46px;
+    left: 0;
+    width: 245px;
+  }
+  .ag aside {
+    top: 37px;
+    left: 46px;
+  }
+  .cx header {
+    background: var(--bg);
+  }
+  #navGrip {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  .ag header .quick {
+    display: none;
+  }
+  .ag nav {
+    width: 36px;
+  }
+  .ag nav button {
+    height: 38px;
+  }
+  .ag nav svg {
+    width: 18px;
+    height: 18px;
+  }
+  #agentGrip {
+    display: none !important;
+  }
+  [data-mode="split"] #agent {
+    flex: 1;
+  }
+  header .badge {
+    margin: 0;
+    padding: 0;
+  }
+  .cx header [data-do="next"],
+  .cx header [data-do="back"] {
+    display: none;
+  }
+  #compose .row {
+    flex-wrap: wrap;
+  }
+  .cx #compose [data-do="model"] {
+    max-width: 106px;
+  }
+  .cx .fresh #suggestions {
+    gap: 0 !important;
+  }
+  .switch button {
+    padding: 4px;
+  }
+  .cx .fresh .welcome h1 {
+    font-size: 21px;
+  }
+  .ag aside {
+    left: 36px;
+  }
+}
+@media (max-height: 540px) {
+  .cx[data-mode="chat"] .fresh #suggestions {
+    display: none;
+  }
+  .cx[data-mode="chat"] .fresh .welcome {
+    padding-bottom: 4px;
+  }
+  .cx .primarynav {
+    padding: 0 10px;
+  }
+  .cx .primarynav button {
+    height: 27px;
+  }
+  .ag .welcome img {
+    display: none;
+  }
+  .ag [data-mode="chat"] #manager {
+    max-height: 15vh;
+  }
+}
+.list .title button {
+  width: auto;
+}
+.list .title {
+  white-space: nowrap;
+}
+.ag.dark {
+  --panel: #181818;
+  --ink: #d4d4d4;
+  --hover: #2b2b2b;
+  --muted: #a6a6a6;
+  --line: #303030;
+}
+.ag .agenthead {
+  background: transparent;
+}
+.ag .workspacebar button span {
+  white-space: nowrap;
+}
+#manager > .row button {
+  padding: 4px 6px;
+}
+#manager > .row > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#manager > .row strong {
+  flex: none;
+}
+#manager > .row {
+  gap: 6px;
+}
+.ag #manager .cards button {
+  flex-shrink: 0;
+}
+#manager .row button span {
+  max-width: 110px;
+}
+.ag .agenthead strong {
+  font-weight: 400;
+}
+.cx #compose .row button[data-do="model"] {
+  padding-left: 0;
+}
+.cx .fresh .welcome button {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cx .welcome button svg {
+  vertical-align: middle;
+  margin: 0 5px;
+}
+.cx .welcome h1 {
+  font-weight: 500;
+}
+#agent:not(.fresh) #feed {
+  scrollbar-gutter: stable;
+}
+@media (max-width: 460px) {
+  #manager > .row button span,
+  .ag #manager > .row > span {
+    display: none;
+  }
+  .cx #compose .row > svg {
+    display: none;
+  }
+  .cx[data-mode="chat"] .fresh #suggestions {
+    display: none;
+  }
+  .cx .agenthead {
+    padding: 0 6px;
+  }
+  header [data-do="install"] span {
+    display: none;
+  }
+  .ag .agenthead button {
+    padding: 4px;
+  }
+  .ag header button {
+    padding: 4px;
+  }
+  .ag #compose > .row {
+    gap: 1px;
+  }
+  .ag #compose [data-do="model"] {
+    max-width: 115px;
+  }
+}

@@ -1,7 +1,20 @@
-const KEY = "antigravity-771ad793bd0750",
-  ASSETS = ["128.png","16.png","192.png","32.png","48.png","512.png","NOTICE.txt","app.js","emscripten-module.wasm","index.html","manifest.webmanifest","micropython.mjs","micropython.wasm","part-3FSDSL64.js","part-3IDS7K4M.js","part-4TS7E5U3.js","part-5BS6JBIY.js","part-5NQU27DO.js","part-6CL6TE2K.js","part-7YJW43RQ.js","part-ADED5A6T.js","part-AI3HRA7E.js","part-BZJS5QSV.js","part-C4GLQNWO.js","part-C5WIML35.js","part-CLXEVCWK.js","part-DUVD5TKB.js","part-EIL2PYYP.js","part-FDDAUQJM.js","part-GD7HXXO3.js","part-KITKEHOS.js","part-KWL6LRSZ.js","part-MMI37RQZ.js","part-MQYODZT3.js","part-MWEFAW5H.js","part-PETQTJPZ.js","part-PYBO2UBR.js","part-R4XJ7DFK.js","part-S527ADRF.js","part-SAH57GNU.js","part-TBCNDU4P.js","part-TS7OHH4C.js","part-VC6PTY7D.js","part-VUK46QSS.js","part-YHLQE4SN.js","part-YLDWE4KB.js","part-ZI2WXRON.js","part-ZIBB72O5.js","runner.js","sql-wasm.wasm","style.css"];
+const KEY = "antigravity-da94db41ac4e21",
+  ASSETS = ["128.png","16.png","32.png","48.png","NOTICE.txt","app.js","emscripten-module.wasm","index.html","launcher-192.png","launcher-512.png","manifest.webmanifest","mark.png","micropython.mjs","micropython.wasm","part-2V2COQNQ.js","part-3FSDSL64.js","part-3IDS7K4M.js","part-4TS7E5U3.js","part-5NQU27DO.js","part-6CL6TE2K.js","part-ADED5A6T.js","part-AI3HRA7E.js","part-C5WIML35.js","part-CQIZKA6J.js","part-CVKDKWKF.js","part-DUVD5TKB.js","part-G3NV4XHV.js","part-G4F4PG4P.js","part-J5KOJUWI.js","part-KOMISGDZ.js","part-LE63NZCY.js","part-LXQE2OGF.js","part-MEFH2ZDQ.js","part-MMI37RQZ.js","part-MQYODZT3.js","part-MWEFAW5H.js","part-PWWTUMUK.js","part-PYBO2UBR.js","part-QZIO2IPA.js","part-R4XJ7DFK.js","part-S527ADRF.js","part-TBCNDU4P.js","part-TJXIBE2J.js","part-TS7OHH4C.js","part-VC6PTY7D.js","part-VUK46QSS.js","part-VXUMRVDI.js","part-WVULQ7NS.js","part-XB6I2PSD.js","part-YHLQE4SN.js","part-YLDWE4KB.js","part-ZIBB72O5.js","runner.js","sql-wasm.wasm","style.css"];
 self.addEventListener("install", (e) =>
-  e.waitUntil(caches.open(KEY).then((c) => c.addAll(ASSETS))),
+  e.waitUntil(
+    caches
+      .open(KEY)
+      .then((c) =>
+        c.addAll(
+          ASSETS.map(
+            (path) =>
+              new Request(new URL(path, self.registration.scope), {
+                cache: "reload",
+              }),
+          ),
+        ),
+      ),
+  ),
 );
 self.addEventListener("activate", (e) =>
   e.waitUntil(
